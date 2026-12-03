@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "To cite this preprint and its computational checks, use the metadata below."
+type: software
+title: "The maximum characteristic height of ternary upper Hessenberg matrices"
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-04
+repository-code: "https://github.com/retortpasta/bohemian-height-asymptotics"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "The maximum characteristic height of ternary upper Hessenberg matrices"
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  year: 2026
+  url: "https://github.com/retortpasta/bohemian-height-asymptotics/blob/main/paper/main.pdf"

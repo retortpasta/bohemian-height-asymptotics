@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx}
+\usepackage[margin=27mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\graphicspath{{../assets/}{assets/}}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={The maximum characteristic height of ternary upper Hessenberg matrices}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\title{\vspace{-1em}The maximum characteristic height of\\ternary upper Hessenberg matrices}
+\author{Yusuke Saito}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chan, Corless, Gonzalez-Vega, Sendra, Sendra and Thornton conjectured a
+Fibonacci asymptotic for the largest coefficient in absolute value of
+the characteristic polynomials of normalized ternary upper Hessenberg
+matrices. We prove their conjecture with the exact constant
+$\sqrt{5\sqrt5/(6\pi)}$ and a relative error of order $1/n$. We also determine the oscillating first correction and its full interval of limit points.
+The extremal polynomial has a two-state transfer matrix. Its dominant
+eigenvalue determines the Gaussian peak of the coefficients.
+\end{abstract}
+
+\section{The extremal coefficient}
+Let $\mathcal H_n$ consist of the $n$-by-$n$ matrices with entries in
+$\{-1,0,1\}$ on and above the diagonal, ones on the first subdiagonal,
+and zeros below it. If $p(z)=\sum_k a_kz^k$, its height is
+$\max_k |a_k|$. Denote the maximum height of $\det(zI-H)$ over
+$H\in\mathcal H_n$ by $\tau_n$. Chan et al.\ identified an extremal
+matrix and bounded $\tau_n$ between $F_{2n+1}/(n+1)$ and $F_{2n+1}$
+\cite[Theorem 4.20]{chan}. Here $F_0=0$, $F_1=1$, and
+$F_{j+2}=F_{j+1}+F_j$.
+
+\begin{theorem}\label{thm:height}
+As $n\to\infty$,
+\[
+ \tau_n=\sqrt{\frac{5\sqrt5}{6\pi}}\,
+         \frac{F_{2n+1}}{\sqrt{n+1}}\bigl(1+O(n^{-1})\bigr).
+\]
+\end{theorem}
+This proves Conjecture~4.22 of \cite{chan} and the relative error
+suggested in its Remark~4.23. The leading constant is
+$0.7701528762834347$ to sixteen decimal places. The original numerical estimate was
+$0.7701532$. Sendra subsequently recalled the conjecture in \cite[p.~7]{sendra}. The same maximum is attained within the Toeplitz
+subfamily of $\mathcal H_n$.
+It also holds for signed subdiagonals. Indeed, if the subdiagonal
+entries are $s_j\in\{-1,1\}$, set $d_1=1$ and $d_{j+1}=s_jd_j$.
+Conjugating by $\operatorname{diag}(d_1,\dots,d_n)$ makes every
+subdiagonal entry one and preserves the ternary population.
+
+In fact the matrix whose entries on and above the diagonal are all
+$-1$ is extremal \cite[Propositions 3.7 and 4.6]{chan}. Its
+characteristic polynomial $P_n$ has nonnegative coefficients
+$p_{n,k}=[z^k]P_n(z)$, so $\tau_n=\max_k p_{n,k}$.
+The recurrence \cite[Proposition 4.14]{chan} is
+\begin{equation}\label{eq:rec}
+ P_0(z)=1,\quad P_1(z)=1+z,\qquad
+ P_{n+2}(z)=(2+z)P_{n+1}(z)-zP_n(z).
+\end{equation}
+At $z=1$ this yields $P_n(1)=F_{2n+1}$, the sum of all the coefficients.
+Thus it remains to find what fraction of this sum one coefficient can attain.
+
+\newpage
+\section{The dominant eigenvalue}
+Introduce the transfer matrix and its two eigenvalues
+\begin{equation}\label{eq:transfer}
+ M(z)=\begin{pmatrix}1+z&1\\1&1\end{pmatrix},\qquad
+ \lambda_\pm(z)=\frac{2+z\pm\sqrt{4+z^2}}{2}.
+\end{equation}
+By Cayley--Hamilton, the upper left entry of $M(z)^n$ satisfies
+\eqref{eq:rec} with the same initial values. It therefore equals $P_n(z)$.
+Take the square root positive at $z=1$ and put $L=\lambda_+(1)$.
+For $z$ near $1$, diagonalization gives
+\begin{equation}\label{eq:decomp}
+ P_n(z)=A(z)\lambda_+(z)^n+(1-A(z))\lambda_-(z)^n,\qquad
+ A(z)=\frac{1}{2}\left(1+\frac{z}{\sqrt{4+z^2}}\right).
+\end{equation}
+Define analytic logarithms near $s=0$, chosen to vanish there, by
+\[
+ h(s)=\log\frac{\lambda_+(e^s)}{L},\qquad
+ b(s)=\log\frac{A(e^s)}{A(1)} .
+\]
+Differentiating \eqref{eq:transfer} gives
+\begin{equation}\label{eq:parameters}
+ \mu=h'(0)=\frac{5-\sqrt5}{10},\qquad
+ v=h''(0)=\frac{3\sqrt5}{25}>0 .
+\end{equation}
+Both logarithms have real Taylor coefficients. Consequently, for
+real $t$ close to zero,
+\begin{align}
+ \RePart h(\ii t)&=-vt^2/2+O(t^4),&
+ \ImPart h(\ii t)&=\mu t+O(|t|^3),\label{eq:h}\\
+ \RePart b(\ii t)&=O(t^2),&
+ \ImPart b(\ii t)&=O(|t|).\label{eq:b}
+\end{align}
+Choose $\delta\in(0,\pi)$ small enough that these expansions hold for
+$|t|\le\delta$, that $\RePart h(\ii t)\le-vt^2/4$, and that
+$\max_{|t|\le\delta}|\lambda_-(e^{\ii t})|<L$.
+
+For $t$ away from zero we can bound the original matrix directly.
+If $\delta\le |t|\le\pi$, the matrix of entrywise absolute values
+of $M(e^{\ii t})$ is bounded entrywise by
+\[
+ D=\begin{pmatrix}2\cos(\delta/2)&1\\1&1\end{pmatrix}.
+\]
+The same entrywise bound by $D^n$ holds for the absolute values in
+$M(e^{\ii t})^n$ by the triangle inequality. The larger eigenvalue
+of $\left(\begin{smallmatrix}a&1\\1&1\end{smallmatrix}\right)$
+is $(a+1+\sqrt{(a-1)^2+4})/2$, which increases strictly with $a$.
+At $a=2$ it equals $L$. Since $D$ is symmetric with positive trace,
+its spectral norm is its larger eigenvalue, strictly below $L$.
+After division by $P_n(1)$, the contribution from this arc is
+exponentially small. Together with \eqref{eq:decomp}, this gives
+some $q\in(0,1)$ such that
+\begin{equation}\label{eq:inversion}
+ \frac{p_{n,k}}{P_n(1)}=\frac{1}{2\pi}\int_{-\delta}^{\delta}
+ \exp\bigl(nh(\ii t)+b(\ii t)-\ii kt\bigr)\dd t+O(q^n)
+\end{equation}
+uniformly in integer $k$. Indeed Fourier inversion extracts $p_{n,k}$,
+and $P_n(1)=A(1)L^n(1+O(q^n))$ after increasing $q$ if necessary.
+
+\newpage
+\section{Locating the peak}
+The same coefficients count $120$-avoiding Catalan words of length
+$n+1$ ending in symbol $k$. Baril, Gonz\'alez and Ram\'irez give
+their bivariate generating function and mean last symbol
+\cite[Theorem~4.7]{baril}. Indeed, their generating function equals
+$x\sum_{n\ge0}P_n(z)x^n$, as follows from \eqref{eq:rec}.
+Our proof uses the Fourier method for local limit laws
+\cite[\S IX.9]{flajolet}. We give the error estimates needed to
+locate the largest coefficient and determine the rounding correction.
+
+For $j\ge1$ write $h_j=h^{(j)}(0)$ and $b_j=b^{(j)}(0)$. Thus
+$h_1=\mu$ and $h_2=v$. For each coefficient define
+\[
+ x=\frac{k-n\mu-b_1}{\sqrt{nv}},\qquad
+ R_{n,k}=\sqrt{2\pi nv}\,\frac{p_{n,k}}{P_n(1)}.
+\]
+We first need an estimate uniform in $k$. Put $u=t\sqrt{nv}$ in
+\eqref{eq:inversion}. Expanding both logarithms and retaining the
+linear phase gives
+\begin{align}
+ R_{n,k}
+ &=\frac{1}{\sqrt{2\pi}}\int_{\mathbb R}
+  e^{-u^2/2-\ii xu}\left(1+\frac{h_3(\ii u)^3}
+                   {6v^{3/2}\sqrt n}\right)\dd u+O(n^{-1})\nonumber\\
+ &=e^{-x^2/2}\left(1+\frac{h_3(x^3-3x)}
+                   {6v^{3/2}\sqrt n}\right)+O(n^{-1}).
+ \label{eq:uniform}
+\end{align}
+The second line follows by differentiating the Gaussian Fourier integral
+three times. For the first, restrict initially to $|u|\le n^{1/30}$.
+After removal of $-u^2/2-\ii xu$, the exponent is
+$h_3(\ii u)^3/(6v^{3/2}\sqrt n)+O((u^2+u^4)/n)$.
+It tends uniformly to zero there. The error in the integrand
+after the indicated expansion is bounded by a constant times
+$n^{-1}(1+|u|^8)e^{-u^2/2}$. On the remaining arc the bound
+$\RePart h(\ii t)\le -vt^2/4$ makes the integral smaller than any
+power of $1/n$. The same holds for the discarded Gaussian tail.
+None of these absolute bounds depends on $x$.
+
+For an integer $k$ nearest to $n\mu+b_1$, the variable $x$ is
+$O(n^{-1/2})$, so $R_{n,k}=1+O(n^{-1})$. At any maximizing $k$,
+\eqref{eq:uniform} consequently forces $x=o(1)$, since
+$e^{-x^2/2}|x^3-3x|$ is bounded. In this range
+$1-e^{-x^2/2}\ge c x^2$ for some $c>0$. Applying \eqref{eq:uniform}
+again shows that
+\[
+  c x^2\le O\!\left(\frac{|x|}{\sqrt n}+\frac1n\right).
+\]
+It follows that every maximizing index satisfies $x=O(n^{-1/2})$,
+or equivalently
+\begin{equation}\label{eq:local}
+ k=n\mu+b_1+O(1).
+\end{equation}
+Substitution into \eqref{eq:uniform} now yields
+$\max_k R_{n,k}=1+O(n^{-1})$. Since
+$(2\pi v)^{-1/2}=\sqrt{5\sqrt5/(6\pi)}$ and
+$\sqrt{(n+1)/n}=1+O(n^{-1})$, this proves Theorem~\ref{thm:height}.
+The bounded window in \eqref{eq:local} also lets us resolve the
+fluctuation within that relative error.
+
+\newpage
+\section{The first correction}
+Define the shift $\theta$, the constant $D$, and the distance $d_n$ by
+\begin{equation}\label{eq:constants}
+ \theta=\frac{\sqrt5}{5}-\frac{17}{30},\qquad
+ D=\frac{487\sqrt5}{3240}-\frac23,\qquad
+ d_n=\min_{j\in\mathbb Z}|n\mu+\theta-j|.
+\end{equation}
+\begin{theorem}\label{thm:fine}
+With $\mu,v$ as in \eqref{eq:parameters}, the extremal height satisfies
+\[
+ \tau_n=\frac{F_{2n+1}}{\sqrt{2\pi nv}}\left[
+  1+\frac{1}{n}\left(D-\frac{d_n^2}{2v}\right)+O(n^{-2})\right].
+\]
+\end{theorem}
+\begin{proof}
+Set $m=k-n\mu-b_1$. We expand \eqref{eq:inversion} uniformly for
+$m$ in any fixed bounded interval, this time putting $y=t\sqrt n$.
+Apart from the Gaussian $e^{-vy^2/2}$, the exponent is
+\[
+ n^{-1/2}U(y)+n^{-1}V(y)+n^{-3/2}W(y)+O\bigl(n^{-2}(|y|^4+|y|^6)\bigr),
+\]
+where
+\[
+ U(y)=-\ii\left(my+\frac{h_3y^3}{6}\right),\qquad
+ V(y)=-\frac{b_2y^2}{2}+\frac{h_4y^4}{24},\qquad
+ W(y)=\ii\left(\frac{h_5y^5}{120}-\frac{b_3y^3}{6}\right).
+\]
+After exponentiation the terms of orders $n^{-1/2}$ and $n^{-3/2}$
+are odd polynomials times the Gaussian. They integrate to zero.
+The order-$n^{-1}$ term is $V+U^2/2$. These expansions can again
+be integrated termwise on $|y|\le n^{1/30}$. Each omitted term is
+bounded there in aggregate by $K n^{-2}(1+|y|^{20})e^{-vy^2/2}$
+by Taylor's formula through cubic order for the exponential.
+The tails outside this window are smaller than any power of $1/n$.
+
+Writing $\mathbb E$ for expectation under the centered Gaussian of
+variance $1/v$, the resulting formula is
+$R_{n,k}=1+\mathbb E[V+U^2/2]/n+O(n^{-2})$. Its moments of orders
+two, four and six are $1/v$, $3/v^2$ and $15/v^3$, respectively. Hence
+\[
+ R_{n,k}=1+\frac1n\left[
+ -\frac{b_2}{2v}+\frac{h_4}{8v^2}-\frac{5h_3^2}{24v^3}
+ -\frac{mh_3}{2v^2}-\frac{m^2}{2v}\right]+O(n^{-2}).
+\]
+Completing the square gives the bracket as
+$D-(k-n\mu-\theta)^2/(2v)$, where
+\[
+ \theta=b_1-\frac{h_3}{2v},\qquad
+ D=-\frac{b_2}{2v}+\frac{h_4}{8v^2}-\frac{h_3^2}{12v^3}.
+\]
+Direct differentiation of $h,b$ gives $h_3=11\sqrt5/125$,
+$h_4=-3\sqrt5/125$, $b_1=(\sqrt5-1)/5$ and
+$b_2=(4\sqrt5-8)/25$, yielding \eqref{eq:constants}.
+The expansion applies both to every maximizer by \eqref{eq:local}
+and to an integer nearest to $n\mu+\theta$.
+The former give the upper bound in Theorem~\ref{thm:fine} and the
+latter gives its matching lower bound.
+\end{proof}
+
+\newpage
+\section{The oscillation in the original normalization}
+With $C=(2\pi v)^{-1/2}$, define the scaled relative error
+\[
+ C_n=\frac{\tau_n\sqrt{n+1}}{F_{2n+1}},\qquad E_n=n(C_n/C-1).
+\]
+Theorem~\ref{thm:fine} gives
+\[
+ E_n=D+\frac12-\frac{d_n^2}{2v}+O(n^{-1}).
+\]
+Because $\mu$ is irrational, the fractional parts of $n\mu+\theta$
+are dense in $[0,1]$, as are those of every tail. Consequently the
+set of subsequential limits of $E_n$ is exactly
+\[
+ \left[D+\frac12-\frac{1}{8v},\, D+\frac12\right].
+\]
+The spread comes from rounding the center of the continuous peak to
+the integer degrees available to a polynomial. With our exact $C$,
+the reciprocal relative error in \cite[Remark 4.23]{chan}, scaled by
+$n+1$, is $-E_n+O(n^{-1})$.
+
+\begin{figure}[h]
+ \centering
+ \includegraphics[width=.93\linewidth]{height-error.pdf}
+ \caption{Left, the scaled error $E_n$ for $100\le n\le600$ and the
+ limiting parabola. Right, the difference between each observed
+ value and the parabola at the same $d_n$, in units of $10^{-3}$.}
+\end{figure}
+\begin{thebibliography}{1}
+\bibitem{chan} E. Y. S. Chan, R. M. Corless, L. Gonzalez-Vega,
+J. R. Sendra, J. Sendra and S. E. Thornton.
+Upper Hessenberg and Toeplitz Bohemians.
+\textit{Linear Algebra and its Applications} \textbf{601} (2020), 72--100.
+\href{https://doi.org/10.1016/j.laa.2020.03.037}{doi:10.1016/j.laa.2020.03.037}.
+\bibitem{sendra} J. Sendra.
+The challenge of the characteristic height of Bohemian matrices:
+experiments with Maple and open problems.
+\textit{Maple Transactions} \textbf{4} (2024), no.~4, article 21827.
+\href{https://doi.org/10.5206/mt.v4i4.21827}{doi:10.5206/mt.v4i4.21827}.
+\bibitem{baril} J.-L. Baril, J. F. Gonz\'alez and J. L. Ram\'irez.
+Last symbol distribution in pattern avoiding Catalan words.
+\textit{Mathematics in Computer Science} \textbf{18} (2024), article 1.
+\href{https://doi.org/10.1007/s11786-023-00576-5}{doi:10.1007/s11786-023-00576-5}.
+\bibitem{flajolet} P. Flajolet and R. Sedgewick.
+\textit{Analytic Combinatorics}. Cambridge University Press, 2009.
+\end{thebibliography}
+\end{document}
